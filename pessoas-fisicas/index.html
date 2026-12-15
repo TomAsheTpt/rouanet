@@ -866,6 +866,19 @@ function inssMensal(sal) {
   return b * 0.14 - 198.49;
 }
 
+// Contador de uso (Tom, 15/12/2026): um evento por visita, dois segundos depois da
+// última digitação. Só diz que a calculadora foi usada: nunca enviar valor, renda,
+// modo nem resultado.
+let usoTimer = null, usoContado = false;
+function contarUso() {
+  if (usoContado) return;
+  clearTimeout(usoTimer);
+  usoTimer = setTimeout(() => {
+    usoContado = true;
+    if (typeof gtag === 'function') gtag('event', 'calculator_use');
+  }, 2000);
+}
+
 let calcMode = 'imposto';
 function setMode(m) {
   calcMode = m;
@@ -907,7 +920,8 @@ function calcular() {
   }
   teto = impostoDevido * 0.06;
 
-  if (!temEntrada) { result.hidden = true; zero.hidden = true; return; }
+  if (!temEntrada) { clearTimeout(usoTimer); result.hidden = true; zero.hidden = true; return; }
+  contarUso();
 
   if (teto >= 1) {
     result.hidden = false; zero.hidden = true;
