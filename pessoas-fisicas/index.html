@@ -489,7 +489,7 @@ button.btn-yellow { border: 0; cursor: pointer; }
         <dl class="conta-grid">
       <div><dt>Banco</dt><dd>Banco do Brasil</dd></div>
       <div><dt>Agência</dt><dd>1569-5</dd></div>
-      <div><dt>Conta corrente</dt><dd>41.056-X (no app: 41056-0)</dd></div>
+      <div><dt>Conta corrente</dt><dd>41056-0</dd></div>
       <div><dt>CNPJ</dt><dd>37.332.605/0001-90</dd></div>
       <div style="grid-column: 1 / -1;"><dt>Titular</dt><dd>Associação Musical Favela Brass</dd></div>
     </dl>
@@ -854,7 +854,7 @@ function copyFicha(btn) {
 }
 function copyConta(btn) {
   contarToque('conta_copy');
-  const txt = 'Banco do Brasil · Agência 1569-5 · Conta corrente 41.056-X (no app: 41056-0) · Associação Musical Favela Brass · CNPJ 37.332.605/0001-90';
+  const txt = 'Banco do Brasil · Agência 1569-5 · Conta corrente 41056-0 · Associação Musical Favela Brass · CNPJ 37.332.605/0001-90';
   navigator.clipboard.writeText(txt).then(() => {
     const original = btn.textContent;
     btn.textContent = 'Copiado!';
